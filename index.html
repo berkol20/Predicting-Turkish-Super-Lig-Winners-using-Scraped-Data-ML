@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Süper Lig Tahmin Modeli - Final Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0f172a;
+        background-image: url("bitrme.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center -200px;
+        background-attachment: fixed;
+        color: white;
+        font-family: "Inter", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(15, 23, 42, 0.7) 0%,
+          rgba(15, 23, 42, 0.9) 100%
+        );
+        z-index: -1;
+      }
+
+      .glass-morphism {
+        background: rgba(30, 41, 59, 0.75);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      }
+
+      select option {
+        background-color: #1e293b;
+      }
+
+      .result-card {
+        display: none;
+        animation: fadeIn 0.6s ease-out forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen relative">
+    <div
+      class="glass-morphism p-8 rounded-[2.5rem] w-full max-w-lg m-4 border-t border-emerald-500/20 z-10"
+    >
+      <div class="text-center mb-10">
+        <div
+          class="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-4"
+        >
+          <span
+            class="text-emerald-400 text-[10px] font-bold tracking-[0.2em] uppercase"
+            >Bitirme Projesi v1.0</span
+          >
+        </div>
+        <h1 class="text-4xl font-black tracking-tighter text-white mb-2">
+          SÜPER <span class="text-emerald-500">LİG</span>
+        </h1>
+        <p class="text-slate-400 text-sm font-medium">
+          Yapay Zeka Destekli Skor Tahmini
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <div class="group">
+          <label
+            class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-2 ml-1 group-focus-within:text-emerald-400 transition-colors"
+            >Ev Sahibi</label
+          >
+          <select
+            id="homeTeam"
+            class="w-full p-4 rounded-2xl bg-slate-900/60 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all text-white font-semibold cursor-pointer"
+          >
+            <option value="Ad. Demirspor">Adana Demirspor</option>
+            <option value="Akhisar Belediyespor">Akhisarspor</option>
+            <option value="Alanyaspor">Alanyaspor</option>
+            <option value="Altay">Altay</option>
+            <option value="Ankaragucu">Ankaragücü</option>
+            <option value="Antalyaspor">Antalyaspor</option>
+            <option value="Buyuksehyr">Başakşehir</option>
+            <option value="Erzurum BB">BB Erzurumspor</option>
+            <option value="Besiktas">Beşiktaş</option>
+            <option value="Bursaspor">Bursaspor</option>
+            <option value="Rizespor">Çaykur Rizespor</option>
+            <option value="Denizlispor">Denizlispor</option>
+            <option value="Karagumruk">Fatih Karagümrük</option>
+            <option value="Fenerbahce">Fenerbahçe</option>
+            <option value="Galatasaray" selected>Galatasaray</option>
+            <option value="Gaziantep">Gaziantep FK</option>
+            <option value="Genclerbirligi">Gençlerbirliği</option>
+            <option value="Giresunspor">Giresunspor</option>
+            <option value="Goztep">Göztepe</option>
+            <option value="Hatayspor">Hatayspor</option>
+            <option value="Istanbulspor">İstanbulspor</option>
+            <option value="Karabukspor">Karabükspor</option>
+            <option value="Kasimpasa">Kasımpaşa</option>
+            <option value="Kayserispor">Kayserispor</option>
+            <option value="Konyaspor">Konyaspor</option>
+            <option value="Osmanlispor">Osmanlıspor</option>
+            <option value="Pendikspor">Pendikspor</option>
+            <option value="Samsunspor">Samsunspor</option>
+            <option value="Sivasspor">Sivasspor</option>
+            <option value="Trabzonspor">Trabzonspor</option>
+            <option value="Umraniyespor">Ümraniyespor</option>
+            <option value="Yeni Malatyaspor">Yeni Malatyaspor</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label
+            class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-2 ml-1 group-focus-within:text-rose-400 transition-colors"
+            >Deplasman</label
+          >
+          <select
+            id="awayTeam"
+            class="w-full p-4 rounded-2xl bg-slate-900/60 border border-slate-700 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 outline-none transition-all text-white font-semibold cursor-pointer"
+          >
+            <option value="Ad. Demirspor">Adana Demirspor</option>
+            <option value="Akhisar Belediyespor">Akhisarspor</option>
+            <option value="Alanyaspor">Alanyaspor</option>
+            <option value="Altay">Altay</option>
+            <option value="Ankaragucu">Ankaragücü</option>
+            <option value="Antalyaspor">Antalyaspor</option>
+            <option value="Buyuksehyr">Başakşehir</option>
+            <option value="Erzurum BB">BB Erzurumspor</option>
+            <option value="Besiktas">Beşiktaş</option>
+            <option value="Bursaspor">Bursaspor</option>
+            <option value="Rizespor">Çaykur Rizespor</option>
+            <option value="Denizlispor">Denizlispor</option>
+            <option value="Karagumruk">Fatih Karagümrük</option>
+            <option value="Fenerbahce" selected>Fenerbahçe</option>
+            <option value="Galatasaray">Galatasaray</option>
+            <option value="Gaziantep">Gaziantep FK</option>
+            <option value="Genclerbirligi">Gençlerbirliği</option>
+            <option value="Giresunspor">Giresunspor</option>
+            <option value="Goztep">Göztepe</option>
+            <option value="Hatayspor">Hatayspor</option>
+            <option value="Istanbulspor">İstanbulspor</option>
+            <option value="Karabukspor">Karabükspor</option>
+            <option value="Kasimpasa">Kasımpaşa</option>
+            <option value="Kayserispor">Kayserispor</option>
+            <option value="Konyaspor">Konyaspor</option>
+            <option value="Osmanlispor">Osmanlıspor</option>
+            <option value="Pendikspor">Pendikspor</option>
+            <option value="Samsunspor">Samsunspor</option>
+            <option value="Sivasspor">Sivasspor</option>
+            <option value="Trabzonspor">Trabzonspor</option>
+            <option value="Umraniyespor">Ümraniyespor</option>
+            <option value="Yeni Malatyaspor">Yeni Malatyaspor</option>
+          </select>
+        </div>
+
+        <button
+          onclick="tahminYap()"
+          id="btnTahmin"
+          class="w-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold py-5 rounded-2xl shadow-[0_10px_20px_-10px_rgba(16,185,129,0.5)] transition-all active:scale-[0.98]"
+        >
+          TAHMİN ÜRET
+        </button>
+
+        <div
+          id="resultArea"
+          class="result-card mt-6 p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center"
+        >
+          <p class="text-slate-400 text-xs uppercase tracking-widest mb-2">
+            Yapay Zeka Kararı
+          </p>
+          <div class="text-3xl font-black text-white" id="scoreDisplay"></div>
+          <div
+            class="mt-2 text-emerald-400 text-sm font-bold"
+            id="probabilityDisplay"
+          ></div>
+
+          <div id="reasonsBox" class="mt-5 pt-4 border-t border-emerald-500/20">
+            <p
+              class="text-slate-400 text-[10px] uppercase tracking-widest mb-3"
+            >
+              Modele Yön Veren Başlıca Faktörler
+            </p>
+            <ul
+              id="reasonsList"
+              class="text-sm text-slate-300 font-medium space-y-2 flex flex-col items-center"
+            ></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="fixed bottom-6 left-0 w-full text-center z-0 pointer-events-none"
+    >
+      <p
+        class="text-slate-400/50 text-[10px] font-bold tracking-[0.4em] uppercase transition-opacity duration-300"
+      >
+        GELİŞTİRİCİ: <span class="text-slate-300/70">BEDİRHAN ERKOL</span>
+      </p>
+    </div>
+
+    <script>
+      async function tahminYap() {
+        const ev = document.getElementById("homeTeam").value;
+        const dep = document.getElementById("awayTeam").value;
+        const btn = document.getElementById("btnTahmin");
+        const resultArea = document.getElementById("resultArea");
+        const scoreDisplay = document.getElementById("scoreDisplay");
+        const probDisplay = document.getElementById("probabilityDisplay");
+        const reasonsList = document.getElementById("reasonsList");
+
+        const evIsim =
+          document.getElementById("homeTeam").options[
+            document.getElementById("homeTeam").selectedIndex
+          ].text;
+        const depIsim =
+          document.getElementById("awayTeam").options[
+            document.getElementById("awayTeam").selectedIndex
+          ].text;
+
+        if (ev === dep) {
+          alert("Ev sahibi ve deplasman için aynı takımı seçemezsiniz!");
+          return;
+        }
+
+        btn.innerText = "YAPAY ZEKA HESAPLIYOR...";
+        btn.disabled = true;
+        resultArea.style.display = "none";
+
+        try {
+          const response = await fetch("http://127.0.0.1:3000/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ home_team: ev, away_team: dep }),
+          });
+
+          const data = await response.json();
+
+          if (data.error) {
+            alert("İşlem sırasında bir hata oluştu: " + data.error);
+          } else {
+            if (data.sonuc === "Ev Sahibi") {
+              scoreDisplay.innerText = evIsim + " Kazanır";
+            } else if (data.sonuc === "Deplasman") {
+              scoreDisplay.innerText = depIsim + " Kazanır";
+            } else {
+              scoreDisplay.innerText = "Berabere Biter";
+            }
+
+            probDisplay.innerText = `%${data.olasilik} Güven Skoru`;
+
+            reasonsList.innerHTML = "";
+            data.nedenler.forEach((neden, index) => {
+              const li = document.createElement("li");
+
+              li.innerHTML = `<span class="text-emerald-500 mr-2">✦</span>${neden}`;
+              reasonsList.appendChild(li);
+            });
+
+            resultArea.style.display = "block";
+          }
+        } catch (error) {
+          console.error("Bağlantı hatası:", error);
+          alert(
+            "Bağlantı hatası! Lütfen arka planda Flask (app.py) sunucusunun çalıştığından emin ol.",
+          );
+        } finally {
+          btn.innerText = "YENİ TAHMİN ÜRET";
+          btn.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>

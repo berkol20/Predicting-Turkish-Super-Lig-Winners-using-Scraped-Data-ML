@@ -15,13 +15,13 @@ for season in seasons:
         df = pd.read_csv(url)
         df["Season"] = season
         dfs.append(df)
-        print("✔ Başarılı:", season)
+        print("Başarılı:", season)
     except Exception as e:
-        print("❌ Hata:", season, e)
+        print("Hata:", season, e)
 
 if dfs:
     data = pd.concat(dfs, ignore_index=True)
     data.to_csv("superlig_2014_2024.csv", index=False)
-    print("🎉 Tüm sezonlar indirildi.")
+    print(" Tüm sezonlar indirildi.")
 else:
     print("Hiç veri indirilemedi.")

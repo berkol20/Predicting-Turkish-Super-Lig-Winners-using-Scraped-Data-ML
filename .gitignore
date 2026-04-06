@@ -1,0 +1,16 @@
+# Python gereksizleri
+__pycache__/
+*.pyc
+.DS_Store
+
+# Sanal ortam (eğer kullanıyorsan)
+venv/
+.venv/
+
+# Gereksiz veri setleri (Sadece lazım olanı dışarıda bırak)
+*.csv
+!superlig_final_features.csv
+!superlig_2014_2024.csv
+
+# Model dosyası (Büyükse pushlamayabilirsin ama hocanın görmesi için kalabilir)
+# *.pkl
